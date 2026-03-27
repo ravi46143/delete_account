@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account - Local Foodies</title>
+
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --danger-color: #e53935;
+            --background-color: #f4f7f4;
+            --card-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: var(--background-color);
+        }
+
+        .container {
+            background-color: var(--card-color);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            width: 420px;
+            text-align: center;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 25px;
+        }
+
+        input, textarea {
+            width: 92%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: none;
+            height: 80px;
+        }
+
+        button {
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #c62828;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #777;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                width: 90%;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Delete Your Account</h2>
+
+    <p>
+        We're sorry to see you leave <strong>Local Foodies</strong>.  
+        Please confirm your details below to request account deletion.
+    </p>
+
+    <form id="deleteForm" onsubmit="return handleDelete(event)">
+
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <input type="email" id="email" placeholder="Enter your email address" required>
+
+        <input type="password" id="password" placeholder="Enter your password" required>
+
+        <textarea id="reason" placeholder="Reason for leaving (optional)"></textarea>
+
+        <button type="submit">Delete My Account</button>
+
+    </form>
+
+    <p class="note">
+        ⚠️ Once your account is deleted, all your data including orders, wallet balance, and profile will be permanently removed.
+    </p>
+</div>
+
+<script>
+    function handleDelete(event) {
+        event.preventDefault();
+
+        // You can integrate backend API here later
+        // Example: fetch("/delete_account", {...})
+
+        document.body.innerHTML = `
+            <div style="text-align:center; margin-top:20%; font-family:Segoe UI;">
+                <h1 style="color:#2e7d32;">Request Submitted</h1>
+                <p>Your account deletion request has been received.</p>
+                <p>Our team will process it shortly.</p>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
